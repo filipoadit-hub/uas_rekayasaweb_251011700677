@@ -20,11 +20,23 @@
                     <ul class="navbar-nav me-auto">
                         @if(auth()->user()->role === 'admin')
                             <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active fw-semibold' : '' }}" href="{{ route('admin.dashboard') }}">Dashboard Admin</a>
+                                <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active fw-semibold' : '' }}" href="{{ route('admin.dashboard') }}">Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('aset.*') ? 'active fw-semibold' : '' }}" href="{{ route('aset.index') }}">Kelola Aset</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('peminjaman.*') ? 'active fw-semibold' : '' }}" href="{{ route('peminjaman.index') }}">Persetujuan Peminjaman</a>
                             </li>
                         @else
                             <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('peminjam.dashboard') ? 'active fw-semibold' : '' }}" href="{{ route('peminjam.dashboard') }}">Dashboard Peminjam</a>
+                                <a class="nav-link {{ request()->routeIs('peminjam.dashboard') ? 'active fw-semibold' : '' }}" href="{{ route('peminjam.dashboard') }}">Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('aset.*') ? 'active fw-semibold' : '' }}" href="{{ route('aset.index') }}">Katalog Aset</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('peminjaman.*') ? 'active fw-semibold' : '' }}" href="{{ route('peminjaman.index') }}">Peminjaman Saya</a>
                             </li>
                         @endif
                     </ul>
