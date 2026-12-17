@@ -34,3 +34,21 @@ php artisan key:generate
 php artisan migrate --seed
 php artisan storage:link
 php artisan serve
+```
+
+## Bug yang Pernah Saya Temui dan Cara Mengatasinya
+
+Selama mengerjakan aplikasi ini, saya sempat menemui beberapa kendala. Berikut penyebab dan cara saya memperbaikinya.
+
+| Bug yang Saya Temui | Penyebab | Cara Saya Mengatasinya |
+| --- | --- | --- |
+| `500 Internal Server Error` saat deploy ke InfinityFree | Pengaturan database belum sesuai dan folder `vendor` sulit diunggah karena batas ukuran. | Saya menyesuaikan pengaturan database di `.env`, lalu mengunggah `vendor` sebagai ZIP dan mengekstraknya di server. |
+| `AsetApiController` tidak ditemukan di hosting | Huruf besar-kecil pada nama folder dan namespace berbeda. Linux membedakan huruf besar-kecil. | Saya menyamakan nama folder dan namespace controller. |
+| Tidak bisa terhubung ke database lokal | Pengaturan `.env` lokal masih memakai konfigurasi database hosting. | Saya mengembalikan pengaturan database lokal dan membersihkan cache konfigurasi. |
+| Relasi model bermasalah dan class terduplikasi | Relasi Eloquent belum lengkap dan ada deklarasi class ganda di `AuthController`. | Saya melengkapi relasi model dan menghapus deklarasi class yang duplikat. |
+| `ExampleTest.php` gagal saat menjalankan `php artisan test` | Tes bawaan belum sesuai dengan halaman awal yang mengarahkan pengguna ke login. | Saya menyesuaikan tes agar memeriksa pengalihan ke `/login`. |
+| `500 Internal Server Error` saat mencoba API di Postman | Koneksi database atau cache konfigurasi bermasalah, atau Sanctum belum terpasang dengan benar. | Saya memeriksa database, membersihkan cache konfigurasi, dan memastikan `HasApiTokens` digunakan. |
+| `405 Method Not Allowed`, `404 Not Found`, atau `422` di Postman | Method, alamat endpoint, atau isi request tidak sesuai. | Saya mencocokkan method dan endpoint dengan route, lalu memperbaiki payload sesuai validasi. |
+| Request Postman ke InfinityFree terblokir | Proteksi anti-bot hosting menahan request dari Postman. | Saya mencoba menyalin cookie `__test` dari browser atau menguji API di server lokal. |
+| `fatal: pathspec 'git' did not match any files` | Saya menggabungkan perintah Git dengan tanda koma. | Saya menjalankan `git add`, `git commit`, dan `git push` sebagai perintah terpisah. |
+| Peringatan `4 secrets detected` pada koleksi Postman | Token Sanctum masih tersimpan langsung di file koleksi. | Saya mengganti token dengan placeholder `{{token}}` sebelum mengunggah koleksi ke GitHub. |
