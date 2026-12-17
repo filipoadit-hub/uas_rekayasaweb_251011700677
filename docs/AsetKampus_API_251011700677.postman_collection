@@ -1,225 +1,371 @@
-{
-  "info": {
-    "_postman_id": "ec718f77-e2de-4d7a-b8ae-2c23a50fb896",
-    "name": "AsetKampus_API_251011700677",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "60259717",
-    "_collection_link": "https://go.postman.co/collection/60259717-ec718f77-e2de-4d7a-b8ae-2c23a50fb896?source=collection_link"
-  },
-  "item": [
-    {
-      "name": "Login Admin",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Accept",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"email\": \"admin@asetkampus.test\",\r\n  \"password\": \"password123\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "http://127.0.0.1:8000/api/v1/login",
-          "protocol": "http",
-          "host": [
-            "127",
-            "0",
-            "0",
-            "1"
-          ],
-          "port": "8000",
-          "path": [
-            "api",
-            "v1",
-            "login"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get Daftar Aset",
-      "request": {
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "2|76M7FJbujcYnGBynoEJZvZplIo7dGbqeUx0Ipl8Xe5c189c7",
-              "type": "string"
-            }
-          ]
-        },
-        "method": "GET",
-        "header": [
-          {
-            "key": "Accept",
-            "value": "application/json"
-          }
-        ],
-        "url": {
-          "raw": "http://127.0.0.1:8000/api/v1/aset",
-          "protocol": "http",
-          "host": [
-            "127",
-            "0",
-            "0",
-            "1"
-          ],
-          "port": "8000",
-          "path": [
-            "api",
-            "v1",
-            "aset"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Tambah Aset baru",
-      "request": {
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "2|76M7FJbujcYnGBynoEJZvZplIo7dGbqeUx0Ipl8Xe5c189c7",
-              "type": "string"
-            }
-          ]
-        },
-        "method": "POST",
-        "header": [
-          {
-            "key": "Accept",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"kode_aset\": \"AST-API-001\",\r\n  \"nama_aset\": \"Scanner Dokumen Epson\",\r\n  \"kategori_aset_id\": 1,\r\n  \"lokasi_id\": 1,\r\n  \"merk\": \"Epson\",\r\n  \"tahun_perolehan\": 2026,\r\n  \"kondisi\": \"baik\",\r\n  \"status\": \"tersedia\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "http://127.0.0.1:8000/api/v1/aset",
-          "protocol": "http",
-          "host": [
-            "127",
-            "0",
-            "0",
-            "1"
-          ],
-          "port": "8000",
-          "path": [
-            "api",
-            "v1",
-            "aset"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Update Aset",
-      "request": {
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "2|76M7FJbujcYnGBynoEJZvZplIo7dGbqeUx0Ipl8Xe5c189c7",
-              "type": "string"
-            }
-          ]
-        },
-        "method": "PUT",
-        "header": [
-          {
-            "key": "Accept",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"kode_aset\": \"AST-API-001\",\r\n  \"nama_aset\": \"Scanner Dokumen Epson DS-530\",\r\n  \"kategori_aset_id\": 1,\r\n  \"lokasi_id\": 1,\r\n  \"kondisi\": \"baik\",\r\n  \"status\": \"tersedia\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "http://127.0.0.1:8000/api/v1/aset/13",
-          "protocol": "http",
-          "host": [
-            "127",
-            "0",
-            "0",
-            "1"
-          ],
-          "port": "8000",
-          "path": [
-            "api",
-            "v1",
-            "aset",
-            "13"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Hapus Aset",
-      "request": {
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "2|76M7FJbujcYnGBynoEJZvZplIo7dGbqeUx0Ipl8Xe5c189c7",
-              "type": "string"
-            }
-          ]
-        },
-        "method": "DELETE",
-        "header": [
-          {
-            "key": "Accept",
-            "value": "application/json"
-          }
-        ],
-        "url": {
-          "raw": "http://127.0.0.1:8000/api/v1/aset/13",
-          "protocol": "http",
-          "host": [
-            "127",
-            "0",
-            "0",
-            "1"
-          ],
-          "port": "8000",
-          "path": [
-            "api",
-            "v1",
-            "aset",
-            "13"
-          ]
-        }
-      },
-      "response": []
-    }
-  ]
+﻿{
+    "info":  {
+                 "_postman_id":  "ec718f77-e2de-4d7a-b8ae-2c23a50fb896",
+                 "name":  "AsetKampus_API_251011700677",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+                 "_exporter_id":  "60259717",
+                 "_collection_link":  "https://go.postman.co/collection/60259717-ec718f77-e2de-4d7a-b8ae-2c23a50fb896?source=collection_link"
+             },
+    "item":  [
+                 {
+                     "name":  "Login Admin",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\r\n  \"email\": \"admin@asetkampus.test\",\r\n  \"password\": \"password123\"\r\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  {
+                                                 "raw":  "http://127.0.0.1:8000/api/v1/login",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "127",
+                                                              "0",
+                                                              "0",
+                                                              "1"
+                                                          ],
+                                                 "port":  "8000",
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "login"
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "name":  "Get Daftar Aset",
+                     "request":  {
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{token}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "method":  "GET",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "http://127.0.0.1:8000/api/v1/aset",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "127",
+                                                              "0",
+                                                              "0",
+                                                              "1"
+                                                          ],
+                                                 "port":  "8000",
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "aset"
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "name":  "Tambah Aset baru",
+                     "request":  {
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{token}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\r\n  \"kode_aset\": \"AST-API-002\",\r\n  \"nama_aset\": \"Scanner Dokumen Epson L2700\",\r\n  \"kategori_aset_id\": 1,\r\n  \"lokasi_id\": 1,\r\n  \"merk\": \"Epson\",\r\n  \"tahun_perolehan\": 2026,\r\n  \"kondisi\": \"baik\",\r\n  \"status\": \"tersedia\"\r\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  {
+                                                 "raw":  "http://127.0.0.1:8000/api/v1/aset",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "127",
+                                                              "0",
+                                                              "0",
+                                                              "1"
+                                                          ],
+                                                 "port":  "8000",
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "aset"
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "name":  "Update Aset",
+                     "request":  {
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{token}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "method":  "PUT",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\r\n  \"kode_aset\": \"AST-API-001\",\r\n  \"nama_aset\": \"Scanner Dokumen Epson DS-530\",\r\n  \"kategori_aset_id\": 1,\r\n  \"lokasi_id\": 1,\r\n  \"kondisi\": \"baik\",\r\n  \"status\": \"tersedia\"\r\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  {
+                                                 "raw":  "http://127.0.0.1:8000/api/v1/aset/13",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "127",
+                                                              "0",
+                                                              "0",
+                                                              "1"
+                                                          ],
+                                                 "port":  "8000",
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "aset",
+                                                              "13"
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "name":  "Hapus Aset",
+                     "request":  {
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{token}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "method":  "DELETE",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "http://127.0.0.1:8000/api/v1/aset/13",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "127",
+                                                              "0",
+                                                              "0",
+                                                              "1"
+                                                          ],
+                                                 "port":  "8000",
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "aset",
+                                                              "13"
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "name":  "Get Profil Me",
+                     "request":  {
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{token}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "method":  "GET",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "http://127.0.0.1:8000/api/v1/me",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "127",
+                                                              "0",
+                                                              "0",
+                                                              "1"
+                                                          ],
+                                                 "port":  "8000",
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "me"
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "name":  "Setujui Peminjaman",
+                     "request":  {
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{token}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "http://127.0.0.1:8000/api/v1/peminjaman/16/setujui",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "127",
+                                                              "0",
+                                                              "0",
+                                                              "1"
+                                                          ],
+                                                 "port":  "8000",
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "peminjaman",
+                                                              "16",
+                                                              "setujui"
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "name":  "Logout",
+                     "request":  {
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{token}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "http://127.0.0.1:8000/api/v1/logout",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "127",
+                                                              "0",
+                                                              "0",
+                                                              "1"
+                                                          ],
+                                                 "port":  "8000",
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "logout"
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ]
+                 }
+             ],
+    "variable":  [
+                     {
+                         "key":  "token",
+                         "value":  "",
+                         "type":  "string"
+                     }
+                 ]
 }
